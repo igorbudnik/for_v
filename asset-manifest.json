@@ -1,9 +1,9 @@
 {
   "files": {
     "main.css": "/for_v/static/css/main.4fb9953b.css",
-    "main.js": "/for_v/static/js/main.62dafecb.js",
+    "main.js": "/for_v/static/js/main.a18b59d1.js",
     "static/js/453.bf758639.chunk.js": "/for_v/static/js/453.bf758639.chunk.js",
-    "static/media/pirates.mp3": "/for_v/static/media/pirates.23161a26978d2e7a5a75.mp3",
+    "static/media/song.mp3": "/for_v/static/media/song.c1fde7059fae7f85c0c4.mp3",
     "static/media/dinner.png": "/for_v/static/media/dinner.c01e97fd35bfe2ff77fb.png",
     "static/media/kino.png": "/for_v/static/media/kino.d4e87ed631d6dab00a8a.png",
     "static/media/padal.png": "/for_v/static/media/padal.c7c567bc0d88cb33dd3c.png",
@@ -11,11 +11,11 @@
     "static/media/prince.png": "/for_v/static/media/prince.45d6cad3ff4cbed3e4ae.png",
     "index.html": "/for_v/index.html",
     "main.4fb9953b.css.map": "/for_v/static/css/main.4fb9953b.css.map",
-    "main.62dafecb.js.map": "/for_v/static/js/main.62dafecb.js.map",
+    "main.a18b59d1.js.map": "/for_v/static/js/main.a18b59d1.js.map",
     "453.bf758639.chunk.js.map": "/for_v/static/js/453.bf758639.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4fb9953b.css",
-    "static/js/main.62dafecb.js"
+    "static/js/main.a18b59d1.js"
   ]
 }
