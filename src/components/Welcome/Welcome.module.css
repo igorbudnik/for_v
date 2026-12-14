@@ -1,168 +1,521 @@
+
 :root {
-  --color-bg: #f5f1e6;
-  --color-envelope: #f8f1e0;
-  --color-envelope-flap: #fcf4e8;
-  --color-text: #795548;
-  --color-accent: #a1887f;
-  --color-secondary-btn: #e0e0e0;
-  --color-header: #5d4037;
+  --color-bg: #f8f2eb;
+  --color-envelope: #dfb4aa;
+  --color-envelope-light: #f0d0c3;
+  --color-paper: #fffdf8;
+  --color-text: #795b53;
+  --color-accent: #b77c7d;
+  --color-header: #76544e;
 }
 
+/* Основной контейнер */
+
 .container {
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-bg);
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 255, 255, 0.8),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #fbf5ed, #f1e4dc);
+
   position: relative;
   overflow: hidden;
   font-family: "Open Sans", sans-serif;
   box-sizing: border-box;
   padding: 20px;
+
+  -webkit-user-select: none;
+  user-select: none;
 }
 
+/* Заголовок */
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 40px);
+  animation: fadeIn 0.8s ease both;
+}
+
+.headerSubtitle {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #b58b80;
+}
+
+.header h1 {
+  font-family: Georgia, serif;
+  color: var(--color-header);
+  font-size: clamp(25px, 2.2vw, 36px);
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.header p {
+  color: #a38a80;
+  font-size: clamp(12px, 1vw, 15px);
+  margin: 0;
+}
+
+/* Область конверта */
+
 .envelopeWrapper {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 40px;
   width: 100%;
+  margin-bottom: 48px;
 }
+
+/* Сам конверт */
 
 .envelope {
   position: relative;
-  width: 100%;
-  max-width: 320px;
+  width: min(320px, 90vw);
   height: 210px;
-  background-color: var(--color-envelope);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+
+  background: var(--color-envelope);
+  border: 1px solid #d5a39b;
+  border-radius: 8px;
+
+  box-shadow:
+    0 12px 30px rgba(110, 75, 65, 0.13),
+    inset 0 1px 3px rgba(255, 255, 255, 0.5);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 2;
-  border: 1px solid #e0d9ca;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  perspective: 900px;
   box-sizing: border-box;
 }
 
-.envelopeTop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-left: 160px solid transparent;
-  border-right: 160px solid transparent;
-  border-top: 120px solid var(--color-envelope-flap);
-  border-radius: 12px 12px 0 0;
-  transform-origin: top;
-  z-index: 1;
-}
+/* Бумага */
 
 .paper {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
+  position: absolute;
+  left: 5%;
+  bottom: 8px;
+  width: 90%;
+  height: 185px;
+  box-sizing: border-box;
+
+  background: var(--color-paper);
+  border-radius: 4px;
+  padding: 20px 15px;
+
+  cursor: default;
+  z-index: 2;
+
+  /* Карточка целиком скрыта за конвертом */
+  clip-path: none;
+  transform: translateY(0);
+
+  box-shadow: 0 3px 10px rgba(80, 50, 40, 0.08);
+
+  /* Анимируем только перемещение всей карточки */
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.8s ease;
+}
+
+.paperContent {
   text-align: center;
-  z-index: 3;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  width: 100%;
+}
+
+.paperSubtitle {
+  display: block;
+  color: #bd8984;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
 }
 
 .paper h2 {
+  font-family: Georgia, serif;
   color: var(--color-header);
-  margin: 0 0 10px 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+.decorativeDivider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #c18383;
+  margin-bottom: 12px;
+}
+
+.decorativeDivider::before,
+.decorativeDivider::after {
+  content: "";
+  width: 45px;
+  height: 1px;
+  background: #e7d4ca;
+  margin: 0 10px;
 }
 
 .paper p {
   color: var(--color-text);
+  font-family: Georgia, serif;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
   margin: 0;
 }
 
+.signature {
+  display: block;
+  color: #b47c79;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* Передняя часть конверта */
+
+.envelopePocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background: linear-gradient(145deg, #edc7bc, #dbaaa4);
+
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Верхний клапан */
+
+.envelopeTop {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: 120px;
+
+  background: linear-gradient(145deg, #f0d1c5, #e2b3aa);
+
+  clip-path: polygon(0 0, 100% 0, 50% 110%);
+
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  backface-visibility: hidden;
+  z-index: 4;
+
+  transition:
+    transform 0.8s ease,
+    opacity 0.5s ease;
+}
+
+/* Надпись на конверте */
+
+.envelopeLabel {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+
+  color: #fff9f3;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 600;
+
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+/* Печать */
+
+.envelopeSeal {
+  position: absolute;
+  top: 91px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff8f1;
+  background: #b9787b;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 3px 8px rgba(90, 50, 50, 0.2);
+
+  font-size: 17px;
+  z-index: 6;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease;
+}
+
+/* Анимация открытия */
+
+.open .paper {
+  /* Вся карточка выезжает целиком */
+  transform: translateY(-145px);
+
+  z-index: 6;
+
+  box-shadow: 0 12px 25px rgba(80, 50, 40, 0.15);
+
+  transition-delay: 0.2s;
+}
+
+.open .envelopeTop {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.open .envelopeSeal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+}
+
+.open .envelopeLabel {
+  opacity: 0;
+}
+
+/* Контейнер кнопок */
+
 .buttonsContainer {
   display: flex;
-  gap: 15px;
   justify-content: center;
   align-items: center;
+  gap: 15px;
+
   width: 100%;
   max-width: 320px;
   position: relative;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.6s ease,
+    visibility 0s linear 0.6s;
 }
+
+.buttonsVisible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    opacity 0.6s ease,
+    visibility 0s;
+}
+
+/* Кнопки */
 
 .btnAccept,
 .btnDecline {
   width: 140px;
   height: 45px;
   padding: 0;
+
   border: none;
   border-radius: 25px;
+
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
+
   box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .btnAccept {
-  background-color: var(--color-accent);
+  background: #a1887f;
   color: white;
   z-index: 10;
-  transition: background 0.2s;
+
+  box-shadow: 0 5px 14px rgba(169, 104, 112, 0.2);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btnAccept:hover {
-  background-color: #8d6e63;
+  background: #8d6e63;
+  transform: translateY(-2px);
+}
+
+.btnAccept:disabled {
+  cursor: default;
+  opacity: 0.8;
 }
 
 .btnDecline {
-  background-color: var(--color-secondary-btn);
-  color: var(--color-text);
+  background: #e9dfd9;
+  color: #795b53;
   position: relative;
+
+  transition:
+    background 0.2s ease,
+    top 0.3s ease,
+    left 0.3s ease;
 }
 
 .btnDecline:hover {
-  background-color: #d0d0d0;
+  background: #dcd0ca;
 }
+
+/* Убегающая кнопка */
 
 .flying {
   position: fixed !important;
   margin: 0 !important;
   z-index: 100;
-  transition:
-    top 0.3s ease,
-    left 0.3s ease;
 }
+
+/* Сообщение после принятия */
+
+.popupMessage {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+
+  background: rgba(255, 253, 248, 0.97);
+  padding: 16px 32px;
+  border-radius: 20px;
+
+  box-shadow: 0 15px 35px rgba(181, 131, 141, 0.3);
+
+  color: var(--color-text);
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 700;
+  text-align: center;
+
+  z-index: 9999;
+
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Анимации */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hintFloat {
+  0%, 100% {
+    translate: -50% 0;
+  }
+
+  50% {
+    translate: -50% 5px;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Мобильные устройства */
+
 @media (max-width: 480px) {
   .container {
     padding: 15px;
   }
 
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
   .envelope {
-    max-width: 100%;
+    width: min(320px, 90vw);
     height: 190px;
   }
 
-  .envelopeTop {
-    border-left-width: 45vw;
-    border-right-width: 45vw;
-    border-top-width: 110px;
+  .paper {
+    height: 175px;
   }
 
   .paper h2 {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .paper p {
     font-size: 13px;
+  }
+
+  .envelopeTop {
+    height: 110px;
+  }
+
+  .envelopeSeal {
+    top: 83px;
+  }
+
+  .open .paper {
+    transform: translateY(-130px);
   }
 
   .buttonsContainer {
@@ -176,32 +529,57 @@
     height: 42px;
     font-size: 14px;
   }
-}
 
-.popupMessage {
-  position: fixed;
-  top: 20%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.95);
-  padding: 16px 32px;
-  border-radius: 20px;
-  box-shadow: 0 15px 35px rgba(181, 131, 141, 0.3);
-  color: var(--color-text);
-  font-size: 22px;
-  font-weight: 700;
-  text-align: center;
-  z-index: 9999;
-  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-@keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -30%) scale(0.8);
+  .popupMessage {
+    padding: 14px 22px;
   }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Невысокие экраны */
+
+@media (max-height: 700px) {
+  .container {
+    justify-content: flex-start;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .envelopeWrapper {
+    margin-bottom: 24px;
+  }
+
+  .envelope {
+    height: 180px;
+  }
+
+  .paper {
+    height: 165px;
+  }
+
+  .open .paper {
+    transform: translateY(-120px);
+  }
+
+  .envelopeTop {
+    height: 105px;
+  }
+
+  .envelopeSeal {
+    top: 78px;
+  }
+}
+
+/* Учитываем настройки уменьшения анимации */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,5 +1,4 @@
 :root {
-  --color-bg: #f5f1e6;
   --color-card: #f8f1e0;
   --color-text: #795548;
   --color-accent: #a1887f;
@@ -12,7 +11,13 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: var(--color-bg);
+    background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 255, 255, 0.8),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #fbf5ed, #f1e4dc);
   padding: 20px;
   font-family: "Open Sans", sans-serif;
   box-sizing: border-box;
@@ -35,7 +40,12 @@
 
 .card,
 .successCard {
-  background: var(--color-card);
+  background: linear-gradient(
+  135deg,
+  #fffefa 0%,
+  #f8f1e6 48%,
+  #ede0ce 100%
+);
   padding: 30px 20px;
   border-radius: 15px;
   box-shadow: 0 8px 25px rgba(121, 85, 72, 0.1);
@@ -79,6 +89,12 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+}
+
+.submitBtn:hover {
+
+  background-color: #8d6e63;
+
 }
 
 /* Стили календаря */

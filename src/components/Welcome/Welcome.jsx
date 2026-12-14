@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
@@ -5,8 +6,10 @@ import styles from "./Welcome.module.css";
 
 export default function Welcome() {
   const navigate = useNavigate();
+
   const [coords, setCoords] = useState(null);
   const [isAccepted, setIsAccepted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleAccept = () => {
     setIsAccepted(true);
@@ -23,6 +26,7 @@ export default function Welcome() {
     }, 2500);
   };
 
+  // Исходная логика убегающей кнопки — сохранена
   const moveButton = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -64,30 +68,100 @@ export default function Welcome() {
   return (
     <div className={styles.container}>
       {isAccepted && (
-        <div className={styles.popupMessage}>Фух, так и знал!:)</div>
+        <div className={styles.popupMessage}>
+          Фух, так и знал! :)
+        </div>
       )}
 
+      <div className={styles.header}>
+        <span className={styles.headerSubtitle}>
+          The invintation letter for my princess
+        </span>
+
+        
+      </div>
+
       <div className={styles.envelopeWrapper}>
-        <div className={styles.envelope}>
-          <div className={styles.envelopeTop}></div>
+        <div
+          className={`${styles.envelope} ${
+            isOpen ? styles.open : ""
+          }`}
+          onClick={() => {
+            if (!isOpen) setIsOpen(true);
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label="Открыть приглашение"
+          aria-expanded={isOpen}
+          onKeyDown={(e) => {
+            if (
+              (e.key === "Enter" || e.key === " ") &&
+              !isOpen
+            ) {
+              e.preventDefault();
+              setIsOpen(true);
+            }
+          }}
+        >
+          {/* Письмо */}
           <div className={styles.paper}>
-            <h2>Особое приглашение!!!</h2>
-            <p>
-              Тебя ждет выбор, как провести день. Примешь ли ты это предложение?
-            </p>
+            <div className={styles.paperContent}>
+              <h2>Особое приглашение</h2>
+
+              <div className={styles.decorativeDivider}>
+                <span>♥</span>
+              </div>
+
+              <p>
+                Тебя ждет выбор, как нам провести время вместе.
+                Примешь ли ты это предложение?
+              </p>
+            </div>
+          </div>
+
+          {/* Передняя часть конверта */}
+          <div className={styles.envelopePocket}></div>
+
+          {/* Клапан */}
+          <div className={styles.envelopeTop}></div>
+
+          {/* Надпись */}
+          <div className={styles.envelopeLabel}>
+            ДЛЯ ВЕРОНИКИ
+          </div>
+
+          {/* Печать */}
+          <div className={styles.envelopeSeal}>
+            ♥
           </div>
         </div>
       </div>
 
-      <div className={styles.buttonsContainer}>
-        <button className={styles.btnAccept} onClick={handleAccept}>
+      {/* Кнопки появляются после открытия письма */}
+      <div
+        className={`${styles.buttonsContainer} ${
+          isOpen ? styles.buttonsVisible : ""
+        }`}
+      >
+        <button
+          className={styles.btnAccept}
+          onClick={handleAccept}
+          disabled={isAccepted}
+        >
           Принять
         </button>
 
         <button
-          className={`${styles.btnDecline} ${coords ? styles.flying : ""}`}
+          className={`${styles.btnDecline} ${
+            coords ? styles.flying : ""
+          }`}
           style={
-            coords ? { top: `${coords.top}px`, left: `${coords.left}px` } : {}
+            coords
+              ? {
+                  top: `${coords.top}px`,
+                  left: `${coords.left}px`,
+                }
+              : {}
           }
           onMouseEnter={moveButton}
           onClick={moveButton}
